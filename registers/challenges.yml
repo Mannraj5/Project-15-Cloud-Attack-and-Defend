@@ -62,7 +62,13 @@ challenges:
   - id: F6
     track: flaws
     title: flaws.cloud level 6
-    status: pending
+    status: done
+    weakness: Over-permissive read-only key plus an unauthenticated API route
+    root_cause: SecurityAudit + apigateway:GET enumerate a Lambda and its API; the GET route is public
+    attack: [T1526, T1580, T1078.004]
+    fix: Least-privilege audit access, authenticate API Gateway routes, don't rely on secret names
+    detection: Behavioural - one identity enumerating many read APIs (GuardDuty Discovery)
+    writeup: writeups/flaws-level-6.md
 
   - id: A1
     track: flaws2-attacker

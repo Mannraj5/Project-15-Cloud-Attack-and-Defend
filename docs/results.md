@@ -1,0 +1,22 @@
+# Results
+
+Generated from `registers/challenges.yml` by `python -m lab results`. Do not edit by hand.
+
+| # | Challenge | Status | Weakness | ATT&CK | Fix | Detection |
+|---|---|---|---|---|---|---|
+| F1 | flaws.cloud level 1 | pending | — | — | — | — |
+| F2 | flaws.cloud level 2 | pending | — | — | — | — |
+| F3 | flaws.cloud level 3 | pending | — | — | — | — |
+| F4 | flaws.cloud level 4 | pending | — | — | — | — |
+| F5 | flaws.cloud level 5 | pending | — | — | — | — |
+| F6 | flaws.cloud level 6 | pending | — | — | — | — |
+| A1 | flaws2.cloud attacker level 1 | pending | — | — | — | — |
+| A2 | flaws2.cloud attacker level 2 | pending | — | — | — | — |
+| A3 | flaws2.cloud attacker level 3 | pending | — | — | — | — |
+| D1 | flaws2.cloud defender path | pending | — | — | — | — |
+| C1 | CloudGoat iam_privesc_by_rollback | pending | — | — | — | — |
+| C2 | CloudGoat iam_privesc_by_key_rotation | pending | — | — | — | — |
+| C3 | CloudGoat lambda_privesc | pending | — | — | — | — |
+| C4 | CloudGoat cloud_breach_s3 | pending | — | — | — | — |
+
+**0 of 14 done.**

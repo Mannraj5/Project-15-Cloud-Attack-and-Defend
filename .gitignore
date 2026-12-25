@@ -1,0 +1,27 @@
+# Raw output holds account IDs, ARNs, IPs and leaked keys
+evidence/raw/
+cases/
+data/
+*.local.*
+
+# CloudGoat instances, state and keys
+cloudgoat-work/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform/
+*.pem
+whitelist.txt
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

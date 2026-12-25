@@ -1,0 +1,75 @@
+# One entry per level or scenario. `python -m lab results` checks this file and writes docs/results.md.
+#
+# status: pending | done. A done entry needs weakness, root_cause, fix, writeup and attack (ATT&CK ids).
+# CloudGoat entries also need detection, detection_tested, destroyed and cost_usd.
+
+challenges:
+  - id: F1
+    track: flaws
+    title: flaws.cloud level 1
+    status: pending
+
+  - id: F2
+    track: flaws
+    title: flaws.cloud level 2
+    status: pending
+
+  - id: F3
+    track: flaws
+    title: flaws.cloud level 3
+    status: pending
+
+  - id: F4
+    track: flaws
+    title: flaws.cloud level 4
+    status: pending
+
+  - id: F5
+    track: flaws
+    title: flaws.cloud level 5
+    status: pending
+
+  - id: F6
+    track: flaws
+    title: flaws.cloud level 6
+    status: pending
+
+  - id: A1
+    track: flaws2-attacker
+    title: flaws2.cloud attacker level 1
+    status: pending
+
+  - id: A2
+    track: flaws2-attacker
+    title: flaws2.cloud attacker level 2
+    status: pending
+
+  - id: A3
+    track: flaws2-attacker
+    title: flaws2.cloud attacker level 3
+    status: pending
+
+  - id: D1
+    track: flaws2-defender
+    title: flaws2.cloud defender path
+    status: pending
+
+  - id: C1
+    track: cloudgoat
+    title: CloudGoat iam_privesc_by_rollback
+    status: pending
+
+  - id: C2
+    track: cloudgoat
+    title: CloudGoat iam_privesc_by_key_rotation
+    status: pending
+
+  - id: C3
+    track: cloudgoat
+    title: CloudGoat lambda_privesc
+    status: pending
+
+  - id: C4
+    track: cloudgoat
+    title: CloudGoat cloud_breach_s3
+    status: pending

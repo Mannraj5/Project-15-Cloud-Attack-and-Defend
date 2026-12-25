@@ -78,5 +78,4 @@ The secret was retrieved. Its value is not kept in this repo.
   principal, is a strong escalation signal.
 - `CreateAccessKey`, `CreateVirtualMFADevice` or `EnableMFADevice` where the target user is not
   the caller is worth alerting on.
-- Planned Project 9 rule (`iam_cross_user_credential_or_mfa_change`): alert when the IAM user in
-  `requestParameters.userName` differs from the calling user for these actions.
+- Project 9 rule `aws_iam_mfa_device_registered` ([PR #2](https://github.com/Mannraj5/Project-9-Cloud-Detection-Engineering/pull/2)), live-validated: alerts on `CreateVirtualMFADevice` / `EnableMFADevice`, which in this lab (Identity Center handles MFA) are anomalous and are the key step in this chain.

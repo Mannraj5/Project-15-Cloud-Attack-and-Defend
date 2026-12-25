@@ -68,7 +68,7 @@ As `raynor` (starting keys from the scenario):
 
 - `SetDefaultPolicyVersion` is a CloudTrail management event and is rare in normal operations,
   so it alerts well on its own, especially when the actor is not a CI or admin role.
-- Planned Project 9 rule (`iam_set_default_policy_version`): alert on
+- Project 9 rule `aws_iam_policy_version_rollback` ([PR #2](https://github.com/Mannraj5/Project-9-Cloud-Detection-Engineering/pull/2)), live-validated: alert on
   `eventName = SetDefaultPolicyVersion` where the caller is outside an allow-list of
   deploy/admin principals. This fits the existing Project 9 IAM rule pattern
   (see `aws_iam_user_created_or_admin_attached`).

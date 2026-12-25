@@ -76,5 +76,4 @@ from chris before teardown.
 - `AttachUserPolicy` with `AdministratorAccess` is already covered by my
   [Project 9](https://github.com/Mannraj5/Project-9-Cloud-Detection-Engineering) rule
   `aws_iam_user_created_or_admin_attached` — so the *end* of this chain already alerts.
-- Planned Project 9 addition (`iam_passrole_to_lambda`): alert on `CreateFunction` where the
-  passed role is privileged and the caller is not a known deploy principal.
+- Project 9 rule `aws_lambda_function_created` ([PR #2](https://github.com/Mannraj5/Project-9-Cloud-Detection-Engineering/pull/2)), live-validated: alerts on `CreateFunction` by a non-automation principal.

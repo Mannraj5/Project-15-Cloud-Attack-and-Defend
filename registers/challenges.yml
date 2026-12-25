@@ -111,34 +111,43 @@ challenges:
   - id: C1
     track: cloudgoat
     title: CloudGoat iam_privesc_by_rollback
-    status: pending   # exploited + fix + destroy done; P9 detection rule to be added and tested
+    status: done
     weakness: SetDefaultPolicyVersion lets a user restore an old admin policy version
     root_cause: Low-priv user granted iam:SetDefaultPolicyVersion; an old version of the policy is full admin
     attack: [T1098, T1548]
     fix: Remove SetDefaultPolicyVersion, prune old policy versions, boundary/SCP
-    detection: Alert on SetDefaultPolicyVersion by non-admin principals (planned P9 rule)
+    detection: SetDefaultPolicyVersion by non-admin (p9:aws_iam_policy_version_rollback, PR #2)
+    detection_tested: true
+    destroyed: true
+    cost_usd: 0
     writeup: writeups/cloudgoat-iam-privesc-by-rollback.md
 
   - id: C2
     track: cloudgoat
     title: CloudGoat iam_privesc_by_key_rotation
-    status: pending   # exploited + destroy done; P9 detection rule to be added and tested
+    status: done
     weakness: Self-settable tag gates credential + MFA management over other users
     root_cause: manager can tag admin as developer=true, then rotate its key and enrol its MFA
     attack: [T1098.001, T1556.006, T1548]
     fix: Scope self-service to own ARN, split tagging from cred management, user-enrolled MFA
-    detection: TagUser then CreateAccessKey/EnableMFADevice on a different user (planned P9 rule)
+    detection: CreateVirtualMFADevice/EnableMFADevice (p9:aws_iam_mfa_device_registered, PR #2)
+    detection_tested: true
+    destroyed: true
+    cost_usd: 0
     writeup: writeups/cloudgoat-iam-privesc-by-key-rotation.md
 
   - id: C3
     track: cloudgoat
     title: CloudGoat lambda_privesc
-    status: pending   # exploited + destroy done; P9 detection rule to be added and tested
+    status: done
     weakness: iam:PassRole + Lambda lets a user run code as an admin role
     root_cause: lambdaManager can pass the admin debug role to a Lambda it creates; chris can assume lambdaManager
     attack: [T1098, T1548, T1078.004]
     fix: Constrain PassRole to scoped roles, remove the service-assumable admin role, split duties
-    detection: CreateFunction passing a privileged role then Invoke; admin-attach (existing P9 rule)
+    detection: CreateFunction passed-role + admin-attach (p9:aws_lambda_function_created + rule 11, PR #2)
+    detection_tested: true
+    destroyed: true
+    cost_usd: 0
     writeup: writeups/cloudgoat-lambda-privesc.md
 
   - id: C4

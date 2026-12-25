@@ -51,7 +51,13 @@ challenges:
   - id: F5
     track: flaws
     title: flaws.cloud level 5
-    status: pending
+    status: done
+    weakness: Open proxy allows SSRF to the EC2 metadata service
+    root_cause: Proxy fetches any host incl. 169.254.169.254; IMDSv1 served role creds over GET
+    attack: [T1090, T1552.005, T1078.004]
+    fix: Require IMDSv2, block link-local/private ranges in the proxy, scope the role
+    detection: GuardDuty InstanceCredentialExfiltration (role creds used off-instance)
+    writeup: writeups/flaws-level-5.md
 
   - id: F6
     track: flaws

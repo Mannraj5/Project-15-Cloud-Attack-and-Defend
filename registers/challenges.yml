@@ -122,7 +122,13 @@ challenges:
   - id: C2
     track: cloudgoat
     title: CloudGoat iam_privesc_by_key_rotation
-    status: pending
+    status: pending   # exploited + destroy done; P9 detection rule to be added and tested
+    weakness: Self-settable tag gates credential + MFA management over other users
+    root_cause: manager can tag admin as developer=true, then rotate its key and enrol its MFA
+    attack: [T1098.001, T1556.006, T1548]
+    fix: Scope self-service to own ARN, split tagging from cred management, user-enrolled MFA
+    detection: TagUser then CreateAccessKey/EnableMFADevice on a different user (planned P9 rule)
+    writeup: writeups/cloudgoat-iam-privesc-by-key-rotation.md
 
   - id: C3
     track: cloudgoat

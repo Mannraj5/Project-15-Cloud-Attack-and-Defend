@@ -29,7 +29,13 @@ challenges:
   - id: F3
     track: flaws
     title: flaws.cloud level 3
-    status: pending
+    status: done
+    weakness: AWS key committed to git, then uploaded to a public bucket
+    root_cause: .git folder on the public site; a deleted key still lived in an old commit
+    attack: [T1552.001, T1619, T1078.004]
+    fix: Keep .git off the web, never commit secrets, rotate leaked keys, scan in CI
+    detection: Behavioural - leaked key used from a new IP or making new calls (GuardDuty)
+    writeup: writeups/flaws-level-3.md
 
   - id: F4
     track: flaws

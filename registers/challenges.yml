@@ -18,7 +18,13 @@ challenges:
   - id: F2
     track: flaws
     title: flaws.cloud level 2
-    status: pending
+    status: done
+    weakness: Bucket listing open to any AWS account
+    root_cause: ACL grant to the AuthenticatedUsers group, which covers every AWS account
+    attack: [T1619, T1530]
+    fix: Grant named roles only, turn ACLs off, keep Block Public Access on
+    detection: S3 data events (off by default); Access Analyzer for the setting
+    writeup: writeups/flaws-level-2.md
 
   - id: F3
     track: flaws

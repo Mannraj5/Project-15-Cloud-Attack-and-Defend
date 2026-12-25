@@ -73,7 +73,13 @@ challenges:
   - id: A1
     track: flaws2-attacker
     title: flaws2.cloud attacker level 1
-    status: pending
+    status: done
+    weakness: PIN validated only in JavaScript; Lambda leaks its env on bad input
+    root_cause: No server-side validation; error handler returns the whole environment incl. role creds
+    attack: [T1190, T1552, T1078.004]
+    fix: Validate server-side, return generic errors, least-privilege role
+    detection: Lambda role creds used off-Lambda (GuardDuty); spike of API 500s
+    writeup: writeups/flaws2-attacker-level-1.md
 
   - id: A2
     track: flaws2-attacker

@@ -10,7 +10,7 @@ Generated from `registers/challenges.yml` by `python -m lab results`. Do not edi
 | F4 | [flaws.cloud level 4](../writeups/flaws-level-4.md) | done | EBS snapshot shared publicly, with a password on the disk | T1580, T1552.001 | Keep snapshots private, keep secrets off the disk, rotate, block public snapshots | ModifySnapshotAttribute add-all (p9:aws_ebs_snapshot_or_ami_shared) |
 | F5 | [flaws.cloud level 5](../writeups/flaws-level-5.md) | done | Open proxy allows SSRF to the EC2 metadata service | T1090, T1552.005, T1078.004 | Require IMDSv2, block link-local/private ranges in the proxy, scope the role | GuardDuty InstanceCredentialExfiltration (role creds used off-instance) |
 | F6 | [flaws.cloud level 6](../writeups/flaws-level-6.md) | done | Over-permissive read-only key plus an unauthenticated API route | T1526, T1580, T1078.004 | Least-privilege audit access, authenticate API Gateway routes, don't rely on secret names | Behavioural - one identity enumerating many read APIs (GuardDuty Discovery) |
-| A1 | flaws2.cloud attacker level 1 | pending | — | — | — | — |
+| A1 | [flaws2.cloud attacker level 1](../writeups/flaws2-attacker-level-1.md) | done | PIN validated only in JavaScript; Lambda leaks its env on bad input | T1190, T1552, T1078.004 | Validate server-side, return generic errors, least-privilege role | Lambda role creds used off-Lambda (GuardDuty); spike of API 500s |
 | A2 | flaws2.cloud attacker level 2 | pending | — | — | — | — |
 | A3 | flaws2.cloud attacker level 3 | pending | — | — | — | — |
 | D1 | flaws2.cloud defender path | pending | — | — | — | — |
@@ -19,4 +19,4 @@ Generated from `registers/challenges.yml` by `python -m lab results`. Do not edi
 | C3 | CloudGoat lambda_privesc | pending | — | — | — | — |
 | C4 | CloudGoat cloud_breach_s3 | pending | — | — | — | — |
 
-**6 of 14 done.**
+**7 of 14 done.**

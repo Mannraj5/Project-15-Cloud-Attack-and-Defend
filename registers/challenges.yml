@@ -133,7 +133,13 @@ challenges:
   - id: C3
     track: cloudgoat
     title: CloudGoat lambda_privesc
-    status: pending
+    status: pending   # exploited + destroy done; P9 detection rule to be added and tested
+    weakness: iam:PassRole + Lambda lets a user run code as an admin role
+    root_cause: lambdaManager can pass the admin debug role to a Lambda it creates; chris can assume lambdaManager
+    attack: [T1098, T1548, T1078.004]
+    fix: Constrain PassRole to scoped roles, remove the service-assumable admin role, split duties
+    detection: CreateFunction passing a privileged role then Invoke; admin-attach (existing P9 rule)
+    writeup: writeups/cloudgoat-lambda-privesc.md
 
   - id: C4
     track: cloudgoat

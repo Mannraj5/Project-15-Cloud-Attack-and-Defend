@@ -16,7 +16,7 @@ Generated from `registers/challenges.yml` by `python -m lab results`. Do not edi
 | D1 | [flaws2.cloud defender path](../writeups/flaws2-defender.md) | done | Reconstructing the attack from CloudTrail; the tell is role creds used off-host | T1552, T1552.001, T1552.005, T1078.004 | Alert on a role's creds appearing from an IP other than where the role runs (GuardDuty/Athena) | GuardDuty InstanceCredentialExfiltration; Athena query grouping sourceIP per role |
 | C1 | [CloudGoat iam_privesc_by_rollback](../writeups/cloudgoat-iam-privesc-by-rollback.md) | pending | SetDefaultPolicyVersion lets a user restore an old admin policy version | T1098, T1548 | Remove SetDefaultPolicyVersion, prune old policy versions, boundary/SCP | Alert on SetDefaultPolicyVersion by non-admin principals (planned P9 rule) |
 | C2 | [CloudGoat iam_privesc_by_key_rotation](../writeups/cloudgoat-iam-privesc-by-key-rotation.md) | pending | Self-settable tag gates credential + MFA management over other users | T1098.001, T1556.006, T1548 | Scope self-service to own ARN, split tagging from cred management, user-enrolled MFA | TagUser then CreateAccessKey/EnableMFADevice on a different user (planned P9 rule) |
-| C3 | CloudGoat lambda_privesc | pending | — | — | — | — |
+| C3 | [CloudGoat lambda_privesc](../writeups/cloudgoat-lambda-privesc.md) | pending | iam:PassRole + Lambda lets a user run code as an admin role | T1098, T1548, T1078.004 | Constrain PassRole to scoped roles, remove the service-assumable admin role, split duties | CreateFunction passing a privileged role then Invoke; admin-attach (existing P9 rule) |
 | C4 | CloudGoat cloud_breach_s3 | pending | — | — | — | — |
 
 **9 of 14 done.**

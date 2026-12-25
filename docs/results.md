@@ -14,7 +14,7 @@ Generated from `registers/challenges.yml` by `python -m lab results`. Do not edi
 | A2 | [flaws2.cloud attacker level 2](../writeups/flaws2-attacker-level-2.md) | done | App password baked into the ECR container image | T1552.001, T1525, T1078.004 | No build-time secrets, scope ECR pull, scan images, rotate | ECR pull by an unexpected principal (CloudTrail); image secret scanning in CI |
 | A3 | flaws2.cloud attacker level 3 | pending | — | — | — | — |
 | D1 | [flaws2.cloud defender path](../writeups/flaws2-defender.md) | done | Reconstructing the attack from CloudTrail; the tell is role creds used off-host | T1552, T1552.001, T1552.005, T1078.004 | Alert on a role's creds appearing from an IP other than where the role runs (GuardDuty/Athena) | GuardDuty InstanceCredentialExfiltration; Athena query grouping sourceIP per role |
-| C1 | CloudGoat iam_privesc_by_rollback | pending | — | — | — | — |
+| C1 | [CloudGoat iam_privesc_by_rollback](../writeups/cloudgoat-iam-privesc-by-rollback.md) | pending | SetDefaultPolicyVersion lets a user restore an old admin policy version | T1098, T1548 | Remove SetDefaultPolicyVersion, prune old policy versions, boundary/SCP | Alert on SetDefaultPolicyVersion by non-admin principals (planned P9 rule) |
 | C2 | CloudGoat iam_privesc_by_key_rotation | pending | — | — | — | — |
 | C3 | CloudGoat lambda_privesc | pending | — | — | — | — |
 | C4 | CloudGoat cloud_breach_s3 | pending | — | — | — | — |

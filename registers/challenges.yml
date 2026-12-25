@@ -111,7 +111,13 @@ challenges:
   - id: C1
     track: cloudgoat
     title: CloudGoat iam_privesc_by_rollback
-    status: pending
+    status: pending   # exploited + fix + destroy done; P9 detection rule to be added and tested
+    weakness: SetDefaultPolicyVersion lets a user restore an old admin policy version
+    root_cause: Low-priv user granted iam:SetDefaultPolicyVersion; an old version of the policy is full admin
+    attack: [T1098, T1548]
+    fix: Remove SetDefaultPolicyVersion, prune old policy versions, boundary/SCP
+    detection: Alert on SetDefaultPolicyVersion by non-admin principals (planned P9 rule)
+    writeup: writeups/cloudgoat-iam-privesc-by-rollback.md
 
   - id: C2
     track: cloudgoat

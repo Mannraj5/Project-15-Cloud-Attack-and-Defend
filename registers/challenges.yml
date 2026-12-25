@@ -100,7 +100,13 @@ challenges:
   - id: D1
     track: flaws2-defender
     title: flaws2.cloud defender path
-    status: pending
+    status: done
+    weakness: Reconstructing the attack from CloudTrail; the tell is role creds used off-host
+    root_cause: Leaked Lambda and ECS task-role creds reused from the attacker's external IP
+    attack: [T1552, T1552.001, T1552.005, T1078.004]
+    fix: Alert on a role's creds appearing from an IP other than where the role runs (GuardDuty/Athena)
+    detection: GuardDuty InstanceCredentialExfiltration; Athena query grouping sourceIP per role
+    writeup: writeups/flaws2-defender.md
 
   - id: C1
     track: cloudgoat

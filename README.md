@@ -28,6 +28,8 @@ Progress: [docs/results.md](docs/results.md), generated from
 
 The limits are in the [rules of engagement](docs/rules-of-engagement.md).
 
+An [IAM privilege-escalation cheat sheet](writeups/iam-privesc-cheat-sheet.md) pulls the IAM paths together with their fixes and detections.
+
 ## Checks
 
 ```

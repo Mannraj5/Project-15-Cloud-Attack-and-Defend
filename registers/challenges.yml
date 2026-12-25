@@ -40,7 +40,13 @@ challenges:
   - id: F4
     track: flaws
     title: flaws.cloud level 4
-    status: pending
+    status: done
+    weakness: EBS snapshot shared publicly, with a password on the disk
+    root_cause: Snapshot create-volume permission open to all; secret baked into the server image
+    attack: [T1580, T1552.001]
+    fix: Keep snapshots private, keep secrets off the disk, rotate, block public snapshots
+    detection: ModifySnapshotAttribute add-all (p9:aws_ebs_snapshot_or_ami_shared)
+    writeup: writeups/flaws-level-4.md
 
   - id: F5
     track: flaws

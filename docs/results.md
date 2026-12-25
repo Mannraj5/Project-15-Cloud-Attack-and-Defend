@@ -7,7 +7,7 @@ Generated from `registers/challenges.yml` by `python -m lab results`. Do not edi
 | F1 | [flaws.cloud level 1](../writeups/flaws-level-1.md) | done | Public bucket listing | T1619, T1530 | Keep s3:GetObject public, remove public s3:ListBucket | S3 data events (off by default); Access Analyzer for the setting |
 | F2 | [flaws.cloud level 2](../writeups/flaws-level-2.md) | done | Bucket listing open to any AWS account | T1619, T1530 | Grant named roles only, turn ACLs off, keep Block Public Access on | S3 data events (off by default); Access Analyzer for the setting |
 | F3 | [flaws.cloud level 3](../writeups/flaws-level-3.md) | done | AWS key committed to git, then uploaded to a public bucket | T1552.001, T1619, T1078.004 | Keep .git off the web, never commit secrets, rotate leaked keys, scan in CI | Behavioural - leaked key used from a new IP or making new calls (GuardDuty) |
-| F4 | flaws.cloud level 4 | pending | — | — | — | — |
+| F4 | [flaws.cloud level 4](../writeups/flaws-level-4.md) | done | EBS snapshot shared publicly, with a password on the disk | T1580, T1552.001 | Keep snapshots private, keep secrets off the disk, rotate, block public snapshots | ModifySnapshotAttribute add-all (p9:aws_ebs_snapshot_or_ami_shared) |
 | F5 | flaws.cloud level 5 | pending | — | — | — | — |
 | F6 | flaws.cloud level 6 | pending | — | — | — | — |
 | A1 | flaws2.cloud attacker level 1 | pending | — | — | — | — |
@@ -19,4 +19,4 @@ Generated from `registers/challenges.yml` by `python -m lab results`. Do not edi
 | C3 | CloudGoat lambda_privesc | pending | — | — | — | — |
 | C4 | CloudGoat cloud_breach_s3 | pending | — | — | — | — |
 
-**3 of 14 done.**
+**4 of 14 done.**

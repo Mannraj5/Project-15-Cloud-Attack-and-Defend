@@ -144,4 +144,10 @@ challenges:
   - id: C4
     track: cloudgoat
     title: CloudGoat cloud_breach_s3
-    status: pending
+    status: pending   # exploited + destroy done; P9 detection rule to be added and tested
+    weakness: Open reverse proxy + IMDSv1 leak the instance role, which reads a private bucket
+    root_cause: Proxy routes by attacker Host header to 169.254.169.254; IMDSv1; over-broad instance role
+    attack: [T1190, T1552.005, T1078.004, T1530]
+    fix: Require IMDSv2, fix the proxy, least-privilege the instance role, protect the data
+    detection: Instance role creds used off-instance (GuardDuty/Athena); S3 data events
+    writeup: writeups/cloudgoat-cloud-breach-s3.md

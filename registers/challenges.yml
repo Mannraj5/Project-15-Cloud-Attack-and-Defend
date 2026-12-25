@@ -7,7 +7,13 @@ challenges:
   - id: F1
     track: flaws
     title: flaws.cloud level 1
-    status: pending
+    status: done
+    weakness: Public bucket listing
+    root_cause: s3:ListBucket granted to everyone on a website bucket
+    attack: [T1619, T1530]
+    fix: Keep s3:GetObject public, remove public s3:ListBucket
+    detection: S3 data events (off by default); Access Analyzer for the setting
+    writeup: writeups/flaws-level-1.md
 
   - id: F2
     track: flaws

@@ -4,7 +4,7 @@ Generated from `registers/challenges.yml` by `python -m lab results`. Do not edi
 
 | # | Challenge | Status | Weakness | ATT&CK | Fix | Detection |
 |---|---|---|---|---|---|---|
-| F1 | flaws.cloud level 1 | pending | — | — | — | — |
+| F1 | [flaws.cloud level 1](../writeups/flaws-level-1.md) | done | Public bucket listing | T1619, T1530 | Keep s3:GetObject public, remove public s3:ListBucket | S3 data events (off by default); Access Analyzer for the setting |
 | F2 | flaws.cloud level 2 | pending | — | — | — | — |
 | F3 | flaws.cloud level 3 | pending | — | — | — | — |
 | F4 | flaws.cloud level 4 | pending | — | — | — | — |
@@ -19,4 +19,4 @@ Generated from `registers/challenges.yml` by `python -m lab results`. Do not edi
 | C3 | CloudGoat lambda_privesc | pending | — | — | — | — |
 | C4 | CloudGoat cloud_breach_s3 | pending | — | — | — | — |
 
-**0 of 14 done.**
+**1 of 14 done.**

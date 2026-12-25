@@ -69,9 +69,12 @@ would not stop this attack in-region, but it contained a cross-region reach.
 
 ## Detection
 
-- The strongest signal is the instance role's credentials used from outside AWS. GuardDuty
-  `UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration` catches it, as does the Athena /
-  Project 9 approach of flagging a role whose `sourceIPAddress` is not the instance (the same
-  idea as the [flAWS2 defender write-up](flaws2-defender.md)).
+- The strongest signal is the instance role's credentials used from outside AWS. I enabled
+  GuardDuty in the sandbox and re-ran the attack: it raised
+  `UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS` (severity 8.0, High)
+  about 9 minutes later — "Credentials for instance role cg-banking-WAF-Role were used from an
+  external IP address" ([evidence](../evidence/C4-guardduty-finding.txt)). The same idea without
+  GuardDuty is the Athena / Project 9 approach of flagging a role whose `sourceIPAddress` is not
+  the instance (see the [flAWS2 defender write-up](flaws2-defender.md)).
 - S3 data events show the bulk `GetObject` from an unusual principal; turn them on for sensitive
   buckets.

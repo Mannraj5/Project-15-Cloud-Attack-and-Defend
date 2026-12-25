@@ -1,0 +1,10 @@
+{
+    "Type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+    "Severity": 8.0,
+    "Title": "Credentials for instance role cg-banking-WAF-Role-cgid58alvgd5yk were used from an external IP address.",
+    "Count": 3,
+    "First": "2026-12-25T05:04:22.000Z",
+    "Last": "2026-12-25T05:04:22.000Z",
+    "ActionType": "AWS_API_CALL",
+    "RemoteIp": "<attacker-ip>"
+}

@@ -95,7 +95,8 @@ challenges:
   - id: A3
     track: flaws2-attacker
     title: flaws2.cloud attacker level 3
-    status: pending
+    status: pending   # NOT completable: the level 3 ECS container (container.target.flaws2.cloud) is offline
+    note: Verified from an IPv6-capable host in the sandbox - general IPv6 worked but the flaws2 proxy container did not respond. The challenge infra appears retired, not an IPv6 issue on our side.
 
   - id: D1
     track: flaws2-defender
@@ -153,10 +154,13 @@ challenges:
   - id: C4
     track: cloudgoat
     title: CloudGoat cloud_breach_s3
-    status: pending   # exploited + destroy done; P9 detection rule to be added and tested
+    status: done
     weakness: Open reverse proxy + IMDSv1 leak the instance role, which reads a private bucket
     root_cause: Proxy routes by attacker Host header to 169.254.169.254; IMDSv1; over-broad instance role
     attack: [T1190, T1552.005, T1078.004, T1530]
     fix: Require IMDSv2, fix the proxy, least-privilege the instance role, protect the data
-    detection: Instance role creds used off-instance (GuardDuty/Athena); S3 data events
+    detection: GuardDuty InstanceCredentialExfiltration.OutsideAWS (fired, sev 8.0; evidence/C4-guardduty-finding.txt)
+    detection_tested: true
+    destroyed: true
+    cost_usd: 0
     writeup: writeups/cloudgoat-cloud-breach-s3.md

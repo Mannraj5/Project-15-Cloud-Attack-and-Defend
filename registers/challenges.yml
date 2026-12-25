@@ -84,7 +84,13 @@ challenges:
   - id: A2
     track: flaws2-attacker
     title: flaws2.cloud attacker level 2
-    status: pending
+    status: done
+    weakness: App password baked into the ECR container image
+    root_cause: RUN htpasswd in the Dockerfile stores the password in image layers and history; level1 role can pull it
+    attack: [T1552.001, T1525, T1078.004]
+    fix: No build-time secrets, scope ECR pull, scan images, rotate
+    detection: ECR pull by an unexpected principal (CloudTrail); image secret scanning in CI
+    writeup: writeups/flaws2-attacker-level-2.md
 
   - id: A3
     track: flaws2-attacker

@@ -30,6 +30,8 @@ The limits are in the [rules of engagement](docs/rules-of-engagement.md).
 
 An [IAM privilege-escalation cheat sheet](writeups/iam-privesc-cheat-sheet.md) pulls the IAM paths together with their fixes and detections.
 
+**Cost:** the CloudGoat work ran in a dedicated sandbox account under a US$10 budget alarm. Total spend was **US$0.02** — a few cents of compute, VPC and storage, all torn down the same day. flAWS and flAWS2 are free.
+
 ## Checks
 
 ```

@@ -1,6 +1,11 @@
 # Cloud Attack and Defend (AWS)
 
-**Status:** in progress. Nothing is marked done until its write-up exists.
+**Video walkthrough (7 min):** [youtu.be/ZwBID7m74RU](https://youtu.be/ZwBID7m74RU)
+
+[![Video walkthrough: Cloud Attack and Defend](https://img.youtube.com/vi/ZwBID7m74RU/hqdefault.jpg)](https://youtu.be/ZwBID7m74RU)
+
+**Status:** 13 of 14 challenges done, each with an attack path, a fix and a detection. The
+14th (flAWS2 level 3) has a retired target and cannot be completed.
 
 **Problem:** most cloud breaches start with a misconfiguration, not a new exploit. This
 project takes known AWS misconfigurations, exploits each one in a legal lab, then works
